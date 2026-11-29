@@ -78,8 +78,12 @@ function InvitationPage() {
 }
 
 export default function App() {
-  const initialLang: Lang =
-    typeof window !== 'undefined' && window.location.pathname.startsWith('/ta') ? 'ta' : 'en';
+  const isTamilUrl =
+    typeof window !== 'undefined' &&
+    (/\/ta(\/|$)/.test(window.location.pathname) ||
+      window.location.hash.startsWith('#/ta') ||
+      new URLSearchParams(window.location.search).get('lang') === 'ta');
+  const initialLang: Lang = isTamilUrl ? 'ta' : 'en';
 
   return (
     <LanguageProvider initialLang={initialLang}>

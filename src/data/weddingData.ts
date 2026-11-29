@@ -1,10 +1,12 @@
 export type Lang = 'en' | 'ta';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const ASSETS = {
-  templeDoor: '/assets/temple-door.jpg',
-  couple: '/assets/couple.png',
-  venue: '/assets/venue.jpg',
-  pattern: '/assets/pattern.jpg',
+  templeDoor: `${BASE}assets/temple-door.jpg`,
+  couple: `${BASE}assets/couple.png`,
+  venue: `${BASE}assets/venue.jpg`,
+  pattern: `${BASE}assets/pattern.jpg`,
 } as const;
 
 export const WEDDING_CONFIG = {
